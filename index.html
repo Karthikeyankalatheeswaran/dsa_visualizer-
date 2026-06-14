@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSA Algorithm Visualizer — Crack Your Interview</title>
+  <meta name="description" content="Interactive DSA Algorithm Visualizer with step-by-step animations, code in Java, Python, JavaScript. Master 50+ data structures and algorithms for technical interviews.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        <h1>AlgoMaster</h1>
+      </div>
+      <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle sidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="sidebar-search">
+      <input type="text" id="search-input" placeholder="Search algorithms..." autocomplete="off">
+    </div>
+    <nav id="sidebar-nav" class="sidebar-nav"></nav>
+    <div id="sidebar-resizer" class="sidebar-resizer"></div>
+  </aside>
+
+  <!-- Main Content -->
+  <main id="main-content" class="main-content">
+    <!-- Header -->
+    <header id="header" class="header">
+      <div class="header-left">
+        <div class="title-row">
+          <h2 id="algo-title">Select an Algorithm</h2>
+          <span id="badge-category" class="badge badge-category"></span>
+        </div>
+        <div id="variant-selector" class="variant-selector" style="display: none;">
+          <!-- Variants injected here -->
+        </div>
+      </div>
+      <div class="header-right">
+        <a href="https://github.com" target="_blank" class="github-link">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+          Star on GitHub
+        </a>
+      </div>
+    </header>
+
+    <!-- Content Area -->
+    <div class="content-area">
+      <!-- Visualization Panel -->
+      <section class="viz-panel">
+        <div class="viz-header">
+          <span class="panel-label">Visualizer</span>
+          <span id="step-indicator" class="step-indicator">Step 0 / 0</span>
+        </div>
+        <canvas id="viz-canvas" class="viz-canvas"></canvas>
+        <div id="viz-description" class="viz-description"></div>
+
+        <!-- Playback Controls -->
+        <div class="controls">
+          <div class="controls-left">
+            <button id="btn-reset" class="ctrl-btn" title="Reset"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+            <button id="btn-prev" class="ctrl-btn" title="Previous Step"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg></button>
+            <button id="btn-play" class="ctrl-btn ctrl-play" title="Play/Pause"><svg id="play-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="5 3 19 12 5 21 5 3"/></svg><svg id="pause-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="none" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>
+            <button id="btn-next" class="ctrl-btn" title="Next Step"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg></button>
+          </div>
+          <div class="controls-center">
+            <input id="timeline" type="range" min="0" max="0" value="0" class="timeline">
+          </div>
+          <div class="controls-right">
+            <select id="speed-select" class="speed-select">
+              <option value="2000">0.5x</option>
+              <option value="1000" selected>1.0x</option>
+              <option value="500">2.0x</option>
+              <option value="250">4.0x</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Panel: Code / Theory -->
+      <section class="right-panel">
+        <div class="panel-tabs">
+          <button class="panel-tab active" data-target="view-code">Implementation</button>
+          <button class="panel-tab" data-target="view-theory">Theory & Complexity</button>
+        </div>
+
+        <div class="panel-content">
+          <!-- Implementation View -->
+          <div id="view-code" class="view-section active">
+            <div class="explanation-panel">
+              <div id="explanation-text" class="explanation-text">Select an algorithm to begin.</div>
+            </div>
+            <div class="code-panel">
+              <div class="code-tabs">
+                <button class="code-tab active" data-lang="javascript">JavaScript</button>
+                <button class="code-tab" data-lang="python">Python</button>
+                <button class="code-tab" data-lang="java">Java</button>
+              </div>
+              <div class="code-content-wrapper">
+                <pre id="code-block"><code id="code-lines"></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Theory View -->
+          <div id="view-theory" class="view-section">
+            <div class="theory-scroll-area">
+              <div class="complexity-cards">
+                <div class="complexity-card">
+                  <span class="complexity-label">Time Complexity</span>
+                  <div id="theory-time" class="complexity-value">O(1)</div>
+                </div>
+                <div class="complexity-card">
+                  <span class="complexity-label">Space Complexity</span>
+                  <div id="theory-space" class="complexity-value">O(1)</div>
+                </div>
+              </div>
+              <div class="theory-text">
+                <h3>Description</h3>
+                <p id="algo-description"></p>
+                <div id="theory-content"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/algo-ds-1.js"></script>
+  <script src="js/algo-ds-2.js"></script>
+  <script src="js/algo-ds-3.js"></script>
+  <script src="js/algo-patterns-1.js"></script>
+  <script src="js/algo-patterns-2.js"></script>
+  <script src="js/algo-patterns-3.js"></script>
+  <script src="js/algo-patterns-4.js"></script>
+  <script src="js/visualizers.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
